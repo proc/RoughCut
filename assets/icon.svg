@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1f31"/>
+      <stop offset="1" stop-color="#06070b"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="0.3" cy="0.22" r="0.75">
+      <stop offset="0" stop-color="#38e2ff" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#38e2ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9df4ff"/>
+      <stop offset="1" stop-color="#12b9e0"/>
+    </linearGradient>
+    <linearGradient id="indigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f7bff"/>
+      <stop offset="1" stop-color="#4b55f0"/>
+    </linearGradient>
+    <clipPath id="left"><rect x="0" y="0" width="494" height="1024"/></clipPath>
+    <clipPath id="right"><rect x="538" y="0" width="486" height="1024"/></clipPath>
+    <clipPath id="inside"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+    <filter id="glow" x="-400%" y="-20%" width="900%" height="140%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <!-- tile -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#tile)"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#haze)"/>
+  <g clip-path="url(#inside)">
+    <!-- faint timeline lanes -->
+    <g fill="#ffffff" fill-opacity="0.035">
+      <rect x="100" y="322" width="824" height="92"/>
+      <rect x="100" y="466" width="824" height="92"/>
+      <rect x="100" y="610" width="824" height="92"/>
+    </g>
+    <!-- the play shape, cut in two; the second piece has slipped -->
+    <g clip-path="url(#left)">
+      <path d="M356 300 L356 724 L752 512 Z" fill="#38e2ff" filter="url(#soft)" opacity="0.35"/>
+      <path d="M356 300 L356 724 L752 512 Z" fill="url(#cyan)" stroke="url(#cyan)" stroke-width="56" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(16 44)">
+      <g clip-path="url(#right)">
+        <path d="M356 300 L356 724 L752 512 Z" fill="#6874ff" filter="url(#soft)" opacity="0.35"/>
+        <path d="M356 300 L356 724 L752 512 Z" fill="url(#indigo)" stroke="url(#indigo)" stroke-width="56" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <!-- playhead -->
+    <rect x="504" y="196" width="24" height="728" fill="#ff4081" filter="url(#glow)" opacity="0.9"/>
+    <rect x="509" y="230" width="14" height="694" fill="#ff4081"/>
+    <path d="M474 182 h84 a14 14 0 0 1 14 14 v44 l-56 52 l-56 -52 v-44 a14 14 0 0 1 14 -14 z" fill="#ff4081"/>
+  </g>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="184.5" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="3"/>
+</svg>
